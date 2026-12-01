@@ -40,8 +40,81 @@
   /* Project data ----------------------------------------------------- */
   var NOTE_PRIVATE = 'Source code is private. A walkthrough or live demo is available on request.';
   var P = {
+    core: {
+      name: 'Sentinel Core', cat: 'Configurable ERP for multi-branch businesses',
+      desc: 'A full ERP that configures itself to the business. On first run a setup wizard asks what kind of business it is, and the app then shows only the modules, menu items and terms that business needs. Administrators can switch more modules on later in Settings. One control room for many branches, built in pure Node.js and React with a single SQLite file, so it runs from one folder with two commands.',
+      imgs: ['core-till', 'core-profit', 'core-restaurant', 'core-workshop', 'core-rental', 'core-overdue', 'core-school', 'core-login'],
+      stack: ['React', 'Vite', 'Node.js', 'SQLite', 'Tailwind', 'Recharts'],
+      pts: [
+        'Setup wizard: pick the business type and only the relevant modules appear, from point of sale and restaurant tables to workshop jobs, rental plans, contractor projects and school fees',
+        'Point of sale with barcode checkout, shift reports and returns, plus inventory with units, packaging, branch transfers and low-stock alerts',
+        'Sales from quotation to order to invoice to payment; purchasing with an approve-or-reject workflow and goods receipts that top up stock',
+        'A live general ledger: chart of accounts, journal entries, trial balance, income statement and balance sheet computed from the books, never stored',
+        'HR with attendance, leave approval and payroll that posts a balanced department-split ledger entry, with loans recovered automatically',
+        'Seven scoped roles, from cashier and sales staff to branch manager, accountant and admin',
+        'Exports to CSV and print-to-PDF on the main financial pages, and no external services or database server to run'
+      ],
+      note: 'Screens show invented demo data. ' + NOTE_PRIVATE
+    },
+    quietshield: {
+      name: 'QuietShield', cat: 'Personal antivirus (in development)',
+      desc: 'A quiet personal antivirus that runs alongside Windows Defender instead of replacing it. There are no pop-ups: clearly bad files are locked away automatically, everything else is logged to a digest, and every finding comes with a plain-language report of where the file came from and what it started.',
+      imgs: ['quietshield', 'quietshield-settings'],
+      stack: ['Python', 'YARA', 'Windows internals', 'AES-256-GCM', 'JavaScript'],
+      pts: [
+        'SHA-256 hash matching against known-bad lists plus YARA rules, with an AES-256-GCM encrypted quarantine vault and one-click restore',
+        'Behaviour monitor with ransomware decoy files: if they change, it finds the heaviest writer, pauses that process and tells you once',
+        'Startup watcher for Run keys, scheduled tasks and services, and a root-cause report for each incident, marked as recorded, likely or clue',
+        'Local-only dashboard, protected by a per-run token and a strict content security policy, with a tamper-evident hash-chained log',
+        'Self-protection: a sealed fingerprint of its own code, a heartbeat that detects a killed monitor, and a watch-only mode for trials',
+        'Honest by design: the repo ships tests, and its limits are written down. Sandbox detonation is built but still to be tried on a real VM'
+      ],
+      note: NOTE_PRIVATE
+    },
+    vpn: {
+      name: 'Personal VPN', cat: 'WireGuard VPN for family devices (in progress)',
+      desc: 'A WireGuard VPN for me and my family on a server I rent. There is no custom cryptography: WireGuard does the encryption, and my tool only manages keys and config files. It adds a device in under a minute with a QR code and comes with a hardened server, private ad-blocking DNS and a leak test.',
+      imgs: ['vpn-flow'],
+      stack: ['Python', 'WireGuard', 'Bash', 'PowerShell', 'Unbound DNS'],
+      pts: [
+        'vpnctl adds, removes, lists and rotates device keys, and shows a QR code to scan in the WireGuard app',
+        'Hardened server scripts: SSH keys only, no root login, fail2ban, nftables firewall and automatic security updates',
+        'Own Unbound DNS on the tunnel with weekly-updated ad, tracker and malware blocklists',
+        'Leak test that checks IP, DNS and IPv6, plus a Windows script that turns the VPN on for untrusted Wi-Fi',
+        'One-command Windows deploy script and a read-only status page that only opens inside the tunnel'
+      ],
+      note: 'The tool, leak test and its 30 automated tests run locally. The server scripts are written and shell-checked but not yet run on a live server. ' + NOTE_PRIVATE
+    },
+    dialer: {
+      name: 'Dialer (Arcline)', cat: 'Browser dialer for sales teams and agencies (first release built)',
+      desc: 'A browser dialer for sales teams and agencies. Customers bring their own phone numbers through an online provider account, so it never resells minutes. It is feature complete for a first release and is being prepared for its first customer, with deployment guides, operations runbooks and a legal review brief already written.',
+      imgs: ['dialer'],
+      stack: ['Next.js', 'TypeScript', 'Prisma', 'Postgres', 'Playwright', 'Vitest'],
+      pts: [
+        'Accounts and workspaces with owner, manager and caller roles, one-time invite links, and instant sign-out when someone is removed',
+        'Today screen with due callbacks, new leads waiting and live call stats; power dialing works through the new leads one after another',
+        'Leads with stages, tags and owners, local-time calling windows, CSV import with automatic column matching and duplicate skipping',
+        'Several phone lines per workspace: always the first, take turns, or match the lead’s area code for local presence',
+        'Reports are added up by the database, lists are read in pages and nothing is kept in server memory, so more servers can run side by side',
+        'Light, dark and five accent colours, with a side rail on a laptop and a tab bar on a phone'
+      ],
+      note: 'Screens show a development build with a simulated phone line and invented sample leads. Not yet launched. ' + NOTE_PRIVATE
+    },
+    dealer: {
+      name: 'Sentinel Dealer', cat: 'ERP for an electric motorcycle dealership group',
+      desc: 'The Sentinel ERP shaped for a dealership group with many branches. Bikes, scooters, parts and accessories are tracked down to the individual unit by chassis number, with branch transfers, quotations that become orders and invoices, purchasing, a live ledger and HR with payroll.',
+      imgs: [],
+      stack: ['React', 'Node.js', 'SQLite', 'Tailwind'],
+      pts: [
+        'Individual units tracked by chassis number alongside models, parts and accessories',
+        'Branch transfers, low-stock alerts, quotations, purchase approvals and goods receipts',
+        'General ledger, bank accounts, payroll and leave with scoped roles for each branch',
+        'Shares its engine with Sentinel Core, which later generalised it into a configurable ERP'
+      ],
+      note: 'The demo company is fictional. ' + NOTE_PRIVATE
+    },
     sentinel: {
-      name: 'Sentinel ERP', cat: 'Pharma distribution ERP',
+      name: 'Sentinel Pharma', cat: 'Pharma distribution ERP',
       desc: 'An end-to-end enterprise system for a pharmaceutical distributor that automates the work finance, stock and HR teams normally do by hand. Orders turn into invoices, goods receipts top up stock, payroll posts balanced ledger entries and withholds tax on its own, and an AI assistant answers questions about the business from live data.',
       imgs: ['sentinel', 'sentinel-orders', 'sentinel-products', 'sentinel-ledger', 'sentinel-receivables', 'sentinel-hr', 'sentinel-journal', 'sentinel-reports'],
       stack: ['React', 'Node.js', 'SQLite', 'Tailwind'],
@@ -114,16 +187,16 @@
       note: NOTE_PRIVATE
     },
     padel: {
-      name: 'Padel Booking App', cat: 'Mobile app for players and court owners (in progress)',
-      desc: 'A two-sided mobile app for a padel club. Players book courts, join coaching and track match results. Owners run the whole business from one place: bookings, billing, scheduling, scoring, inventory and reports, with an AI assistant that finds open courts and coaches.',
-      imgs: ['padel-owner', 'padel-player', 'padel-billing', 'padel-schedule', 'padel-scoring', 'padel-inventory', 'padel-reports', 'padel-coach', 'padel-matches', 'padel-ai'],
-      stack: ['Expo', 'React Native', 'TypeScript', 'Supabase'],
+      name: 'Playfy', cat: 'Padel booking and club-management app (in progress)',
+      desc: 'A two-sided app for a padel club, built with Expo and Supabase so one codebase runs on iOS, Android and the web. Players book courts, coaching and open matches. Owners run the whole business from one place: bookings, point of sale, customers, staff, discounts, expenses, inventory and reports, with an assistant that helps find courts and coaches.',
+      imgs: [],
+      stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'Postgres'],
       pts: [
-        'Player side: live court grid, public and private booking, coaching, matches and an AI assistant',
-        'Owner side: tonight’s bookings, dead-slot alerts, cash and online billing, no-show tracking',
-        'Match scoring, point tables and Americano tournaments built in',
-        'Inventory with low-stock warnings and revenue by source',
-        'Custom glass design system; runs on iOS, Android and web from one codebase'
+        'Player side: live court availability, bookings, coaching, open matches, tournaments and a social feed',
+        'Owner side: dashboard, point of sale, customers, staff, discounts, expenses and reports',
+        'Americano tournaments and match scoring built in, plus inventory with low-stock warnings',
+        'Supabase backend with venue-scoped tables and row-level security planned before real data',
+        'Custom plum-and-glass design system with a web build and installable PWA assets'
       ],
       note: NOTE_PRIVATE
     },

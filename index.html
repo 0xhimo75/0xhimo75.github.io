@@ -47,8 +47,8 @@
   </div>
   <figure class="hero-shot">
     <div class="frame">
-      <div class="frame-bar"><i></i><i></i><i></i><span>Sentinel ERP / dashboard</span></div>
-      <img src="assets/sentinel.jpg" width="1600" height="1000" alt="Dashboard of Sentinel ERP showing revenue, receivables, payables and a sales trend chart">
+      <div class="frame-bar"><i></i><i></i><i></i><span>Sentinel Core / point of sale</span></div>
+      <img src="assets/core-till.jpg" width="1600" height="1000" alt="Sentinel Core point-of-sale checkout with quick-sale tiles and a running total">
     </div>
     <figcaption>Real screens from systems I built. Client names and data are withheld or invented.</figcaption>
   </figure>
@@ -57,7 +57,7 @@
 <!-- PROOF STRIP -->
 <section class="proof wrap" aria-label="At a glance">
   <dl>
-    <div><dt>11</dt><dd>projects designed, built and shipped</dd></div>
+    <div><dt>16</dt><dd>projects designed, built and shipped</dd></div>
     <div><dt>100K+</dt><dd>historical records migrated and verified</dd></div>
     <div><dt>50+</dt><dd>live reports in a single ERP</dd></div>
     <div><dt>1</dt><dd>developer, owning the stack end to end</dd></div>
@@ -69,16 +69,34 @@
   <div class="sec-head">
     <p class="eyebrow">Selected work</p>
     <h2>Systems businesses run on.</h2>
-    <p class="sec-sub">Three production builds, shown with real screens. Source code is private, so a live walkthrough is available on request.</p>
+    <p class="sec-sub">Featured builds, shown with real screens. Source code is private, so a live walkthrough is available on request.</p>
   </div>
 
   <article class="case">
-    <button class="case-shot" type="button" data-open="sentinel" aria-label="Open Sentinel ERP details">
-      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>sentinel / orders</span></span><img src="assets/sentinel-orders.jpg" width="1600" height="1000" loading="lazy" alt="Sentinel ERP sales orders screen"></span>
+    <button class="case-shot" type="button" data-open="core" aria-label="Open Sentinel Core details">
+      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>sentinel core / project profit</span></span><img src="assets/core-profit.jpg" width="1600" height="1000" loading="lazy" alt="Sentinel Core project profit report with invoiced, staff time and margin per project"></span>
+    </button>
+    <div class="case-body">
+      <p class="eyebrow">Configurable ERP &middot; Flagship</p>
+      <h3>Sentinel Core</h3>
+      <p>A full ERP that configures itself to the business. A first-run wizard asks what kind of business it is, such as a shop, restaurant, workshop, rental company, contractor or school, and the app then shows only the modules and terms that business needs. Many branches, one control room.</p>
+      <ul class="facts">
+        <li>Setup wizard switches modules on per business type; admins add more later in Settings</li>
+        <li>Point of sale, inventory, purchasing, a live general ledger, HR and payroll in one system</li>
+        <li>Seven scoped roles, from cashier and branch manager to accountant and admin</li>
+      </ul>
+      <ul class="tags"><li>React</li><li>Node.js</li><li>SQLite</li><li>Tailwind</li></ul>
+      <p class="case-links"><button type="button" class="link" data-open="core">Read the case study</button></p>
+    </div>
+  </article>
+
+  <article class="case flip">
+    <button class="case-shot" type="button" data-open="sentinel" aria-label="Open Sentinel Pharma details">
+      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>sentinel pharma / orders</span></span><img src="assets/sentinel-orders.jpg" width="1600" height="1000" loading="lazy" alt="Sentinel Pharma sales orders screen"></span>
     </button>
     <div class="case-body">
       <p class="eyebrow">Pharma distribution &middot; ERP</p>
-      <h3>Sentinel ERP</h3>
+      <h3>Sentinel Pharma</h3>
       <p>An end-to-end system for a pharmaceutical distributor. Orders become invoices, goods receipts top up stock, and payroll posts balanced ledger entries by itself, while a read-only AI assistant answers questions from live data.</p>
       <ul class="facts">
         <li>8 modules and 50+ live reports across sales, stock, finance and HR</li>
@@ -90,7 +108,7 @@
     </div>
   </article>
 
-  <article class="case flip">
+  <article class="case">
     <button class="case-shot" type="button" data-open="warehouse" aria-label="Open Warehouse system details">
       <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>warehouse / dashboard</span></span><img src="assets/warehouse-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Warehouse system dashboard listing recent import bills"></span>
     </button>
@@ -105,6 +123,24 @@
       </ul>
       <ul class="tags"><li>React</li><li>Node.js</li><li>SQLite</li><li>Claude vision API</li></ul>
       <p class="case-links"><button type="button" class="link" data-open="warehouse">Read the case study</button></p>
+    </div>
+  </article>
+
+  <article class="case flip">
+    <button class="case-shot" type="button" data-open="quietshield" aria-label="Open QuietShield details">
+      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>quietshield / overview</span></span><img src="assets/quietshield.jpg" width="1600" height="1000" loading="lazy" alt="QuietShield dashboard with the animated scan crew and file counters"></span>
+    </button>
+    <div class="case-body">
+      <p class="eyebrow">Security &middot; Personal antivirus</p>
+      <h3>QuietShield</h3>
+      <p>A quiet personal antivirus that runs alongside Windows Defender. No pop-ups: clearly bad files are locked in an encrypted vault, everything else goes into a digest, and every finding comes with a plain-language report of where it came from.</p>
+      <ul class="facts">
+        <li>Hash matching against known-bad lists plus YARA rules, with an AES-256 encrypted quarantine and one-click restore</li>
+        <li>Behaviour monitor with ransomware decoy files that pause the offending process, and a startup-item watcher</li>
+        <li>Local-only dashboard with a tamper-evident, hash-chained log</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>YARA</li><li>Windows internals</li><li>JavaScript</li></ul>
+      <p class="case-links"><button type="button" class="link" data-open="quietshield">Read the case study</button></p>
     </div>
   </article>
 
@@ -125,6 +161,24 @@
       <p class="case-links"><button type="button" class="link" data-open="phantom">Read the case study</button></p>
     </div>
   </article>
+
+  <article class="case flip">
+    <button class="case-shot" type="button" data-open="dialer" aria-label="Open Dialer details">
+      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>arcline / leads</span></span><img src="assets/dialer.jpg" width="1600" height="1000" loading="lazy" alt="Arcline dialer leads list with a lead detail pane showing call actions"></span>
+    </button>
+    <div class="case-body">
+      <p class="eyebrow">Sales calling &middot; SaaS product</p>
+      <h3>Dialer (Arcline)</h3>
+      <p>A browser dialer for sales teams and agencies. Customers bring their own phone numbers, so it never resells minutes. Workspaces, teams and roles, a Today screen of due callbacks, power dialing and reports, built for a first paying customer.</p>
+      <ul class="facts">
+        <li>Workspaces with owner, manager and caller roles, and one-time invite links for teammates</li>
+        <li>Callbacks, lead stages, tags and owners, local-time calling windows and CSV import with duplicate skipping</li>
+        <li>Built to scale: totals computed in the database, paged lists and no state kept in server memory</li>
+      </ul>
+      <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>Playwright</li></ul>
+      <p class="case-links"><button type="button" class="link" data-open="dialer">Read the case study</button></p>
+    </div>
+  </article>
 </section>
 
 <!-- MORE WORK -->
@@ -136,7 +190,9 @@
   <div class="grid">
     <button class="tile" type="button" data-open="mimo"><img src="assets/mimo.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Mimo</b><span>Faceless video automation studio</span><em>Idea to finished MP4</em></span></button>
     <button class="tile" type="button" data-open="nova"><img src="assets/nova-dashboard.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Nova CRM</b><span>Agency CRM with live meeting transcripts</span><em>Next.js &middot; TypeScript</em></span></button>
-    <button class="tile" type="button" data-open="padel"><img src="assets/padel-owner.jpg" width="1439" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Padel Booking App</b><span>Mobile app for players and court owners</span><em>Expo &middot; Supabase</em></span></button>
+    <button class="tile" type="button" data-open="vpn"><img src="assets/vpn-flow.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Personal VPN</b><span>WireGuard VPN with a hardened server, private DNS and a leak test</span><em>Python &middot; WireGuard</em></span></button>
+    <button class="tile tile-text" type="button" data-open="padel"><span class="tile-body"><b>Playfy (padel app)</b><span>Booking and club-management app for players and court owners</span><em>Expo &middot; Supabase</em></span></button>
+    <button class="tile tile-text" type="button" data-open="dealer"><span class="tile-body"><b>Sentinel Dealer</b><span>ERP for a multi-branch electric motorcycle dealership group</span><em>React &middot; Node.js</em></span></button>
     <button class="tile" type="button" data-open="specter"><img src="assets/specter.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Specter</b><span>AI software builder with cloud and offline engines</span><em>Next.js &middot; Ollama</em></span></button>
     <button class="tile" type="button" data-open="jericho"><img src="assets/jericho.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Jericho</b><span>Voice-driven desktop assistant, offline wake word</span><em>Electron</em></span></button>
     <button class="tile" type="button" data-open="gods"><img src="assets/gods.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Pakistan God&rsquo;s Eye</b><span>Live 3D globe with data layers</span><em>CesiumJS &middot; TypeScript</em></span></button>
