@@ -1,456 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Husayn | Systems &amp; Automation</title>
-<meta name="description" content="Self taught full stack developer. Lead engines, ERPs, AI tools, mobile apps and automation, built solo and shipped.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Husayn | Full-Stack Developer</title>
+<meta name="description" content="Self-taught full-stack developer building business systems, AI tools and automation. ERPs, lead engines and apps, designed, built and deployed solo, end to end.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0f12'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='%23e8a33d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0d0f14; --bg2:#14171e; --bg3:#1a1e27;
-  --text:#edeae2; --dim:#8f94a3; --faint:#5a6070;
-  --accent:#e8a33d; --accent2:#6fd6d0; --violet:#9b8cff; --coral:#ff7a6b; --green:#58d68d;
-  --border:#262b36; --soft:#1e222b;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.mono{font-family:'JetBrains Mono',monospace}
-::selection{background:var(--accent);color:#0d0f14}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
-
-/* backdrop */
-#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
-.spot{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(circle,rgba(232,163,61,.10),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .3s}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(13,15,20,.72);border-bottom:1px solid var(--soft)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-nav .logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.02em}
-nav .logo b{color:var(--accent)}
-nav ul{display:flex;gap:22px;list-style:none;font-size:13px;color:var(--dim)}
-nav ul a{text-decoration:none;transition:color .2s}
-nav ul a:hover{color:var(--text)}
-@media(max-width:600px){nav ul li:not(:last-child){display:none}}
-.cta{font-family:'JetBrains Mono';font-size:12px;color:var(--bg)!important;background:var(--accent);padding:8px 14px;border-radius:8px;font-weight:600}
-
-/* hero */
-.hero{padding:96px 0 56px}
-.eyebrow{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(88,214,141,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(88,214,141,0)}100%{box-shadow:0 0 0 0 rgba(88,214,141,0)}}
-h1{font-family:'Space Grotesk';font-weight:700;font-size:clamp(38px,6.4vw,76px);line-height:1.04;letter-spacing:-.02em;max-width:16ch}
-h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.type{color:var(--dim);font-family:'JetBrains Mono';font-size:15px;margin-top:26px;min-height:24px}
-.type::after{content:'\258B';color:var(--accent);animation:blink 1s steps(1) infinite;margin-left:3px}
-@keyframes blink{50%{opacity:0}}
-.sub{margin-top:18px;max-width:54ch;color:var(--dim);font-size:17px}
-.btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{font-family:'JetBrains Mono';font-size:13px;padding:12px 20px;border-radius:9px;text-decoration:none;border:1px solid var(--border);transition:.2s}
-.btn.p{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
-.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.stats{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-.stat{background:linear-gradient(180deg,var(--bg2),transparent);border:1px solid var(--soft);border-radius:12px;padding:18px}
-.stat b{display:block;font-family:'Space Grotesk';font-size:34px;font-weight:700;color:var(--text)}
-.stat span{font-family:'JetBrains Mono';font-size:11.5px;color:var(--faint);letter-spacing:.05em}
-
-/* ticker */
-.ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--soft);background:var(--bg2);padding:10px 0;position:relative;z-index:2}
-.tt{display:inline-block;font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.08em;color:var(--faint);animation:sc 38s linear infinite}
-.tt span{margin-right:34px}.tt b{color:var(--dim);font-weight:500}
-@keyframes sc{to{transform:translateX(-50%)}}
-
-/* sections */
-.section{padding:84px 0 20px}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-.sh h2{font-family:'Space Grotesk';font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.01em}
-.sh p{color:var(--dim);font-size:14px;max-width:46ch;margin-top:6px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-family:'JetBrains Mono';font-size:11.5px;color:var(--dim);background:transparent;border:1px solid var(--border);padding:7px 13px;border-radius:20px;cursor:pointer;transition:.2s}
-.chip:hover{color:var(--text)}
-.chip.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
-
-/* project grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;position:relative}
-.card:hover{transform:translateY(-5px);border-color:var(--c,var(--accent));box-shadow:0 18px 50px -18px var(--c,var(--accent))}
-.card.hide{display:none}
-.shot{height:210px;background:var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
-.shot .scr{position:absolute;inset:0;padding:12px}
-.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.badge{font-family:'JetBrains Mono';font-size:10.5px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--dim);display:inline-flex;gap:6px;align-items:center}
-.badge i{width:5px;height:5px;border-radius:50%;background:currentColor}
-.badge.live{color:var(--green);border-color:rgba(88,214,141,.35)}
-.badge.client{color:var(--accent2);border-color:rgba(111,214,208,.35)}
-.badge.wip{color:var(--accent);border-color:rgba(232,163,61,.35)}
-.badge.priv{color:var(--faint)}
-.card h3{font-family:'Space Grotesk';font-size:21px;font-weight:600}
-.card .cat{font-size:12.5px;color:var(--c,var(--accent))}
-.card p{color:var(--dim);font-size:13.8px;line-height:1.6}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.stack span{font-family:'JetBrains Mono';font-size:10.5px;color:var(--faint);border:1px solid var(--border);padding:3px 8px;border-radius:5px}
-.more{font-family:'JetBrains Mono';font-size:11px;color:var(--c,var(--accent))}
-
-/* mock UI primitives */
-.win{position:absolute;inset:12px;border:1px solid var(--border);border-radius:9px;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column}
-.bar{height:20px;background:var(--bg3);display:flex;align-items:center;gap:5px;padding:0 9px;flex-shrink:0}
-.bar i{width:6px;height:6px;border-radius:50%;background:#3a4050}
-.bar em{margin-left:8px;font:9px 'JetBrains Mono';color:var(--faint);font-style:normal}
-.mb{flex:1;padding:9px;display:flex;gap:8px;min-height:0}
-.col{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
-.ln{height:7px;border-radius:4px;background:var(--border)}
-.ln.a{background:var(--c)}.ln.s{width:40%}.ln.m{width:70%}
-.pill{height:16px;border-radius:5px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;padding:0 6px;font:8.5px 'JetBrains Mono';color:var(--dim);white-space:nowrap;overflow:hidden}
-.pill.hot{border-color:var(--c);color:var(--c)}
-.bars{display:flex;align-items:flex-end;gap:5px;height:100%}
-.bars i{flex:1;background:linear-gradient(180deg,var(--c),transparent);border-radius:3px 3px 0 0;animation:grow 2.4s ease-in-out infinite alternate;transform-origin:bottom}
-@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.kpi{border:1px solid var(--border);border-radius:6px;padding:6px 8px;flex:1;background:var(--bg3)}
-.kpi b{display:block;font:600 13px 'Space Grotesk';color:var(--c)}
-.kpi span{font:8px 'JetBrains Mono';color:var(--faint)}
-.side{width:34px;background:var(--bg3);border-radius:6px;display:flex;flex-direction:column;gap:6px;padding:7px 6px;flex-shrink:0}
-.side i{height:6px;border-radius:3px;background:var(--border)}.side i:first-child{background:var(--c)}
-.msg{padding:6px 8px;border-radius:8px;font:9px 'Inter';max-width:78%;line-height:1.4}
-.msg.u{background:var(--bg3);align-self:flex-end;color:var(--dim)}
-.msg.b{background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);color:var(--text)}
-.typing{display:flex;gap:3px;padding:7px 9px}.typing i{width:4px;height:4px;border-radius:50%;background:var(--c);animation:dot 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
-.scan{position:absolute;left:0;right:0;height:40px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 22%,transparent),transparent);animation:scan 3.4s linear infinite;pointer-events:none}
-@keyframes scan{from{top:-40px}to{top:100%}}
-.phone{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:104px;bottom:-30px;border:3px solid #2f3543;border-radius:18px;background:var(--bg2);padding:10px 7px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.phone .notch{width:34px;height:5px;background:#2f3543;border-radius:3px;align-self:center}
-.court{height:56px;border-radius:7px;border:1px solid var(--border);position:relative;background:linear-gradient(135deg,rgba(111,214,208,.18),rgba(155,140,255,.14))}
-.court::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--border)}
-.slot{height:15px;border-radius:5px;background:var(--bg3);border:1px solid var(--border);font:8px 'JetBrains Mono';color:var(--dim);display:flex;align-items:center;padding:0 5px}
-.slot.on{background:var(--c);color:#06080b;border-color:var(--c);font-weight:600;animation:pop 2.6s infinite}
-@keyframes pop{50%{transform:scale(1.05)}}
-.orb{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff9,var(--c) 35%,transparent 72%);box-shadow:0 0 40px var(--c),inset 0 0 20px #0006;animation:breathe 3s ease-in-out infinite}
-.ring{position:absolute;left:50%;top:50%;border:1px solid var(--c);border-radius:50%;transform:translate(-50%,-50%);opacity:.5}
-@keyframes breathe{50%{transform:scale(1.12)}}
-.globe{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1px solid var(--c);
-  background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);overflow:hidden}
-.globe::before,.globe::after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 17px,color-mix(in srgb,var(--c) 40%,transparent) 17px 18px);animation:spin 6s linear infinite}
-.globe::after{background:repeating-linear-gradient(0deg,transparent 0 17px,color-mix(in srgb,var(--c) 30%,transparent) 17px 18px);animation:none}
-@keyframes spin{to{background-position:36px 0}}
-.dot2{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 8px var(--coral);animation:blip 2s infinite}
-@keyframes blip{50%{opacity:.2;transform:scale(1.8)}}
-.candle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.candle i{width:1px;background:var(--faint);flex:1}
-.candle b{width:7px;border-radius:2px}
-.vid{aspect-ratio:9/16;height:100%;border-radius:8px;border:1px solid var(--border);position:relative;overflow:hidden;background:linear-gradient(160deg,#2a1d4a,#10131a);flex-shrink:0}
-.vid::after{content:'';position:absolute;inset:-20%;background:radial-gradient(circle at 30% 40%,rgba(255,122,107,.5),transparent 50%);animation:kb 6s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.4) translate(10%,8%)}}
-.cap{position:absolute;bottom:10px;left:6px;right:6px;z-index:2;font:700 9px 'Space Grotesk';text-align:center;background:#000a;padding:3px;border-radius:4px}
-.tl{display:flex;gap:3px;height:16px}.tl i{flex:1;border-radius:3px;background:var(--c);opacity:.55}.tl i:nth-child(2n){opacity:.9}
-
-/* real screenshots */
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s ease}
-.card:hover .shot img{transform:scale(1.05)}
-.badge.personal{color:var(--violet);border-color:rgba(155,140,255,.4)}
-.gal{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;gap:6px;padding:8px;background:linear-gradient(0deg,rgba(13,15,20,.95),transparent);overflow-x:auto}
-.gal img{position:static!important;width:64px!important;height:40px!important;border-radius:5px;border:1px solid var(--border);cursor:pointer;opacity:.6;flex-shrink:0;transition:.2s}
-.gal img.on,.gal img:hover{opacity:1;border-color:var(--accent)}
-.mbox .shot .main{position:absolute;inset:0 0 56px 0;width:100%;height:calc(100% - 56px);object-fit:contain;object-position:center;background:#06080b}
-.tag-real{position:absolute;left:10px;bottom:10px;z-index:3;font:600 10px 'JetBrains Mono';background:rgba(13,15,20,.82);color:var(--green);border:1px solid rgba(88,214,141,.4);padding:3px 8px;border-radius:20px;backdrop-filter:blur(6px)}
-.tag-mock{color:var(--faint);border-color:var(--border)}
-.bring{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
-.b{background:linear-gradient(180deg,var(--bg2),transparent);border:1px solid var(--border);border-radius:14px;padding:24px;transition:.25s}
-.b:hover{border-color:var(--accent);transform:translateY(-4px)}
-.b .n{font:600 11px 'JetBrains Mono';color:var(--accent);letter-spacing:.12em}
-.b h3{font-family:'Space Grotesk';font-size:20px;margin:8px 0 8px}
-.b p{color:var(--dim);font-size:14px;line-height:1.6}
-.b .proof{margin-top:14px;font:11.5px 'JetBrains Mono';color:var(--accent2)}
-/* modal */
-.modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,9,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.mbox{background:var(--bg2);border:1px solid var(--border);border-radius:16px;max-width:1180px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.9fr 1fr;animation:up .3s ease}
-@media(max-width:760px){.mbox{grid-template-columns:1fr}}
-@keyframes up{from{opacity:0;transform:translateY(20px)}}
-.mbox .shot{height:100%;min-height:440px;border-bottom:0;border-right:1px solid var(--border)}
-.mbox .info{padding:26px;display:flex;flex-direction:column;gap:12px}
-.mbox h3{font-family:'Space Grotesk';font-size:28px}
-.mbox ul{padding-left:18px;color:var(--dim);font-size:14px;display:flex;flex-direction:column;gap:6px}
-.mbox .close{align-self:flex-end;background:none;border:1px solid var(--border);color:var(--dim);border-radius:8px;padding:6px 12px;font:12px 'JetBrains Mono';cursor:pointer}
-.mbox .close:hover{color:var(--text);border-color:var(--accent)}
-.note{font-family:'JetBrains Mono';font-size:11px;color:var(--faint);border-top:1px dashed var(--border);padding-top:10px;margin-top:auto}
-
-/* about + skills */
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
-@media(max-width:800px){.about{grid-template-columns:1fr}}
-.about p{color:var(--dim);margin-bottom:14px}
-.about p b{color:var(--text);font-weight:600}
-.skills{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.skills span{font-family:'JetBrains Mono';font-size:12px;padding:7px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--dim);transition:.2s}
-.skills span:hover{color:var(--bg);background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
-.tl2{border-left:1px solid var(--border);padding-left:20px;display:flex;flex-direction:column;gap:20px;margin-top:6px}
-.tl2 div{position:relative}
-.tl2 div::before{content:'';position:absolute;left:-26px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.tl2 b{font-family:'Space Grotesk';font-size:16px}.tl2 span{display:block;font:11.5px 'JetBrains Mono';color:var(--faint)}
-.tl2 p{font-size:13.5px;margin:4px 0 0}
-
-/* contact */
-.contact{margin:90px 0 0;padding:64px 0 80px;border-top:1px solid var(--soft);text-align:center}
-.contact h2{font-family:'Space Grotesk';font-size:clamp(30px,5vw,54px);font-weight:700;letter-spacing:-.02em}
-.contact p{color:var(--dim);margin:12px auto 28px;max-width:46ch}
-.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.fine{margin-top:44px;font:11px 'JetBrains Mono';color:var(--faint)}
-
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="spot" id="spot"></div>
+<a class="skip" href="#work">Skip to work</a>
 
-<nav>
-  <div class="wrap">
-    <div class="logo">husayn<b>.</b>dev</div>
-    <ul>
-      <li><a href="#bring">Skills</a></li><li><a href="#work">Proof</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a class="cta" href="#contact">Hire me</a></li>
-    </ul>
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Husayn, home"><span class="mark">H</span><span>Husayn</span></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-solid btn-sm" href="#contact">Hire me</a>
+    </div>
   </div>
-</nav>
+</header>
 
-<div class="wrap">
-  <header class="hero">
-    <h1>I build software that <span class="grad">does a real job.</span></h1>
-    <div class="type mono" id="type"></div>
-    <p class="sub">Self taught full stack developer. Learned through Harvard's CS50, now shipping lead engines, ERPs, AI tools, mobile apps and automation, solo, end to end.</p>
-    <div class="btns">
-      <a class="btn p" href="#bring">What I bring</a><a class="btn" href="#work">See it working</a>
-      <a class="btn" href="https://github.com/0xhimo75" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="#contact">Get in touch</a>
+<main>
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="status"><span class="dot" aria-hidden="true"></span>Open to developer roles, freelance and full-time</p>
+    <h1>I build software that does a <em>real job</em>.</h1>
+    <p class="lede">Self-taught full-stack developer. I take a business problem from database to API to interface to deployment: ERPs, lead engines, AI tools and automation, built and shipped solo, for real clients.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#work">See the work</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
     </div>
-  </header>
-</div>
-
-<div class="ticker"><div class="tt mono" id="tt"></div></div>
-
-<div class="wrap">
-  <section class="section" id="bring">
-    <div class="sh"><div><h2>What I bring to the table</h2><p>Six things I do well, each one backed by software I built and run.</p></div></div>
-    <div class="bring">
-      <div class="b reveal"><div class="n">01</div><h3>Full stack delivery, alone</h3><p>I take a business problem to a working product: database, API, interface and deployment. No hand holding, no waiting on a team.</p><div class="proof">Proof: Sentinel ERP, Warehouse System</div></div>
-      <div class="b reveal"><div class="n">02</div><h3>AI that does real work</h3><p>Not chat demos. Agents that read context, draft outreach, run on local models and stay useful when the internet is down.</p><div class="proof">Proof: Specter, Phantom, Jericho</div></div>
-      <div class="b reveal"><div class="n">03</div><h3>Automation that saves hours</h3><p>Script to finished video, prospect to ready pipeline, legacy database to clean system. I remove the manual steps.</p><div class="proof">Proof: Mimo, Phantom, Nova</div></div>
-      <div class="b reveal"><div class="n">04</div><h3>Business systems that balance</h3><p>Inventory with batches and expiry, ledgers that always balance, role based access, approvals and audit trails.</p><div class="proof">Proof: Sentinel ERP, Warehouse System</div></div>
-      <div class="b reveal"><div class="n">05</div><h3>Interfaces people enjoy</h3><p>Dashboards, mobile apps, installable PWAs and 3D data views. I care how it feels, not just that it works.</p><div class="proof">Proof: God's Eye, Padel App, Doc Vault</div></div>
-      <div class="b reveal"><div class="n">06</div><h3>Security from day one</h3><p>Server side keys, scoped roles, no real data in repos, honest backtests, visible bots instead of hidden ones.</p><div class="proof">Proof: Nova, Trading Bot, Jericho</div></div>
+  </div>
+  <figure class="hero-shot">
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i><span>Sentinel ERP / dashboard</span></div>
+      <img src="assets/sentinel.jpg" width="1600" height="1000" alt="Dashboard of Sentinel ERP showing revenue, receivables, payables and a sales trend chart">
     </div>
-  </section>
+    <figcaption>Real screens from systems I built. Client names and data are withheld or invented.</figcaption>
+  </figure>
+</section>
 
-  <section class="section" id="work">
-    <div class="sh">
-      <div>
-        <h2>See it working</h2>
-        <p>Real screenshots where I could capture them, animated previews for the rest. Click any card for details. Source is private, so a live walkthrough is available on request.</p>
-      </div>
-      <div class="chips" id="chips"></div>
+<!-- PROOF STRIP -->
+<section class="proof wrap" aria-label="At a glance">
+  <dl>
+    <div><dt>11</dt><dd>projects designed, built and shipped</dd></div>
+    <div><dt>100K+</dt><dd>historical records migrated and verified</dd></div>
+    <div><dt>50+</dt><dd>live reports in a single ERP</dd></div>
+    <div><dt>1</dt><dd>developer, owning the stack end to end</dd></div>
+  </dl>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="work wrap" id="work">
+  <div class="sec-head">
+    <p class="eyebrow">Selected work</p>
+    <h2>Systems businesses run on.</h2>
+    <p class="sec-sub">Three production builds, shown with real screens. Source code is private, so a live walkthrough is available on request.</p>
+  </div>
+
+  <article class="case">
+    <button class="case-shot" type="button" data-open="sentinel" aria-label="Open Sentinel ERP details">
+      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>sentinel / orders</span></span><img src="assets/sentinel-orders.jpg" width="1600" height="1000" loading="lazy" alt="Sentinel ERP sales orders screen"></span>
+    </button>
+    <div class="case-body">
+      <p class="eyebrow">Pharma distribution &middot; ERP</p>
+      <h3>Sentinel ERP</h3>
+      <p>An end-to-end system for a pharmaceutical distributor. Orders become invoices, goods receipts top up stock, and payroll posts balanced ledger entries by itself, while a read-only AI assistant answers questions from live data.</p>
+      <ul class="facts">
+        <li>8 modules and 50+ live reports across sales, stock, finance and HR</li>
+        <li>Batches with expiry and QC status; nothing sells from an unapproved batch</li>
+        <li>Scoped roles, and an audit trail on every AI question</li>
+      </ul>
+      <ul class="tags"><li>React</li><li>Node.js</li><li>SQLite</li><li>Tailwind</li></ul>
+      <p class="case-links"><button type="button" class="link" data-open="sentinel">Read the case study</button><a class="link" href="https://sentinel-erp-demo.onrender.com/" target="_blank" rel="noopener">Live demo</a></p>
     </div>
-    <div class="grid" id="grid"></div>
-  </section>
+  </article>
 
-  <section class="section" id="about">
-    <div class="sh"><h2>About</h2></div>
-    <div class="about">
-      <div class="reveal">
-        <p><b>I'm Husayn.</b> I taught myself to code through Harvard's CS50 and kept going, building full stack web apps, desktop apps, mobile apps and automation for real clients and for myself.</p>
-        <p>I like <b>quiet software</b>: the lead engine that fills a sales pipeline overnight, the warehouse system that replaced an old Windows program, the small tool nobody sees but everybody relies on.</p>
-        <p>I design, build and deploy on my own, from the database up to the interface, and I care about security from the start: server side keys, scoped roles, no real data in repos.</p>
-        <div class="tl2">
-          <div><b>Full stack developer</b><span>Client and in house systems, built end to end</span><p>Designed, built and deployed production business software: an ERP for a pharma distributor, a warehouse system that replaced a legacy program and migrated over a hundred thousand records, a lead engine for an outsourcing agency, and AI powered automation. Owned the database, the API, the interface, security and deployment.</p></div>
-          <div><b>Harvard CS50</b><span>Self taught foundation</span><p>Problem solving, data structures and the habit of building every day.</p></div>
-        </div>
-      </div>
-      <div class="reveal" id="stack">
-        <div class="skills" id="skills"></div>
-      </div>
+  <article class="case flip">
+    <button class="case-shot" type="button" data-open="warehouse" aria-label="Open Warehouse system details">
+      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>warehouse / dashboard</span></span><img src="assets/warehouse-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Warehouse system dashboard listing recent import bills"></span>
+    </button>
+    <div class="case-body">
+      <p class="eyebrow">Import &amp; billing &middot; Client build</p>
+      <h3>Warehouse &amp; Import System</h3>
+      <p>Replaced a legacy Windows program and paper registers for a tyre trading business. Type an SB number once and every field fills itself; balances and gate passes calculate on their own.</p>
+      <ul class="facts">
+        <li>Migrated 100,000+ historical bills and verified every balance against the old program</li>
+        <li>AI reader turns photos of handwritten stock registers into records for a quick human check</li>
+        <li>Runs on one office computer and serves the whole network</li>
+      </ul>
+      <ul class="tags"><li>React</li><li>Node.js</li><li>SQLite</li><li>Claude vision API</li></ul>
+      <p class="case-links"><button type="button" class="link" data-open="warehouse">Read the case study</button></p>
     </div>
-  </section>
+  </article>
 
-  <section class="contact" id="contact">
+  <article class="case">
+    <button class="case-shot" type="button" data-open="phantom" aria-label="Open Phantom details">
+      <span class="frame"><span class="frame-bar"><i></i><i></i><i></i><span>phantom / leads</span></span><img src="assets/phantom-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Phantom lead generation dashboard"></span>
+    </button>
+    <div class="case-body">
+      <p class="eyebrow">Sales automation &middot; Client build</p>
+      <h3>Phantom</h3>
+      <p>A prospecting engine for an outsourcing agency. It finds companies actively looking for support, sorts them into a pipeline by service line, and drafts a personalised first message for each, so the team starts the day with qualified targets.</p>
+      <ul class="facts">
+        <li>Scans LinkedIn, X, Threads, Indeed and Upwork for buying signals</li>
+        <li>One-click outreach drafts per prospect, plus live stage tracking</li>
+        <li>Pipeline grouped by service line, from new lead to closed won</li>
+      </ul>
+      <ul class="tags"><li>Next.js</li><li>Node.js</li><li>LLM APIs</li></ul>
+      <p class="case-links"><button type="button" class="link" data-open="phantom">Read the case study</button></p>
+    </div>
+  </article>
+</section>
+
+<!-- MORE WORK -->
+<section class="more wrap" aria-labelledby="more-h">
+  <div class="sec-head">
+    <p class="eyebrow">More projects</p>
+    <h2 id="more-h">Tools, apps and experiments.</h2>
+  </div>
+  <div class="grid">
+    <button class="tile" type="button" data-open="mimo"><img src="assets/mimo.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Mimo</b><span>Faceless video automation studio</span><em>Idea to finished MP4</em></span></button>
+    <button class="tile" type="button" data-open="nova"><img src="assets/nova-dashboard.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Nova CRM</b><span>Agency CRM with live meeting transcripts</span><em>Next.js &middot; TypeScript</em></span></button>
+    <button class="tile" type="button" data-open="padel"><img src="assets/padel-owner.jpg" width="1439" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Padel Booking App</b><span>Mobile app for players and court owners</span><em>Expo &middot; Supabase</em></span></button>
+    <button class="tile" type="button" data-open="specter"><img src="assets/specter.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Specter</b><span>AI software builder with cloud and offline engines</span><em>Next.js &middot; Ollama</em></span></button>
+    <button class="tile" type="button" data-open="jericho"><img src="assets/jericho.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Jericho</b><span>Voice-driven desktop assistant, offline wake word</span><em>Electron</em></span></button>
+    <button class="tile" type="button" data-open="gods"><img src="assets/gods.jpg" width="1600" height="1000" loading="lazy" alt=""><span class="tile-body"><b>Pakistan God&rsquo;s Eye</b><span>Live 3D globe with data layers</span><em>CesiumJS &middot; TypeScript</em></span></button>
+    <button class="tile tile-text" type="button" data-open="trading"><span class="tile-body"><b>Trading Bot</b><span>Backtest-first crypto bot, built in stages</span><em>Python &middot; ccxt</em></span></button>
+    <a class="tile tile-text" href="https://github.com/0xhimo75/keepnote-d82d36" target="_blank" rel="noopener"><span class="tile-body"><b>Doc Vault</b><span>Private installable PWA, data stays on the device</span><em>Open on GitHub &nearr;</em></span></a>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach wrap" id="approach">
+  <div class="sec-head">
+    <p class="eyebrow">Approach</p>
+    <h2>What working with me looks like.</h2>
+  </div>
+  <div class="cols">
+    <div><span class="num">01</span><h3>Full-stack delivery, alone</h3><p>A business problem becomes a working product: database, API, interface and deployment. No hand-holding and no waiting on a team.</p></div>
+    <div><span class="num">02</span><h3>AI that does real work</h3><p>Not chat demos. Agents that read context, draft outreach and run on local models, and stay useful when the internet is down.</p></div>
+    <div><span class="num">03</span><h3>Automation that saves hours</h3><p>Script to finished video, prospect to ready pipeline, legacy database to clean system. I remove the manual steps.</p></div>
+    <div><span class="num">04</span><h3>Business systems that balance</h3><p>Inventory with batches and expiry, ledgers that always balance, role-based access, approvals and audit trails.</p></div>
+    <div><span class="num">05</span><h3>Interfaces people enjoy</h3><p>Dashboards, mobile apps, installable PWAs and 3D data views. I care how it feels, not just that it works.</p></div>
+    <div><span class="num">06</span><h3>Security from day one</h3><p>Server-side keys, scoped roles, and no real data in repositories.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about wrap" id="about">
+  <div class="sec-head">
+    <p class="eyebrow">About</p>
+    <h2>Quiet software, built to last.</h2>
+  </div>
+  <div class="about-grid">
+    <div class="prose">
+      <p>I&rsquo;m Husayn. I taught myself to code through Harvard&rsquo;s CS50 and kept going, building full-stack web apps, desktop apps, mobile apps and automation for real clients and for myself.</p>
+      <p>I like quiet software: the lead engine that fills a sales pipeline overnight, the warehouse system that replaced an old Windows program, the small tool nobody sees but everybody relies on.</p>
+      <p>I design, build and deploy on my own, from the database up to the interface, and I treat security as part of the build rather than an afterthought.</p>
+    </div>
+    <ol class="timeline">
+      <li><span>Now</span><b>Full-stack developer</b><p>Client and in-house systems built end to end: an ERP for a pharma distributor, a warehouse system that replaced a legacy program, a lead engine for an outsourcing agency, and AI-powered automation. Owned the database, API, interface, security and deployment.</p></li>
+      <li><span>Foundation</span><b>Harvard CS50</b><p>Self-taught foundation: problem solving, data structures and the habit of building every day.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="stack wrap" id="stack">
+  <div class="sec-head">
+    <p class="eyebrow">Stack</p>
+    <h2>Tools I reach for.</h2>
+  </div>
+  <div class="stack-grid">
+    <div><h3>Languages</h3><ul><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>PHP</li></ul></div>
+    <div><h3>Frontend &amp; apps</h3><ul><li>React</li><li>Next.js</li><li>React Native / Expo</li><li>Electron</li><li>Tailwind</li></ul></div>
+    <div><h3>Backend &amp; data</h3><ul><li>Node.js</li><li>Supabase</li><li>SQLite</li><li>Prisma</li></ul></div>
+    <div><h3>Automation &amp; AI</h3><ul><li>LLM APIs</li><li>Ollama</li><li>FFmpeg</li><li>Docker</li></ul></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact wrap" id="contact">
+  <div class="contact-card">
+    <p class="eyebrow">Contact</p>
     <h2>Have something that needs building?</h2>
-    <div class="links">
-      <a class="btn p" href="mailto:hadiishhah@gmail.com">hadiishhah@gmail.com</a>
-      <a class="btn" href="https://github.com/0xhimo75" target="_blank" rel="noopener">github.com/0xhimo75</a>
+    <p>I&rsquo;m open to developer roles, freelance work and full-time positions. Tell me what you need and I&rsquo;ll reply with how I&rsquo;d approach it.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="mailto:hadiishhah@gmail.com">hadiishhah@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/0xhimo75" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/~010079858c222c61e3" target="_blank" rel="noopener">Upwork</a>
     </div>
-    <div class="fine">Built by hand. No frameworks, no trackers.</div>
-  </section>
-</div>
+  </div>
+</section>
+</main>
 
-<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<footer class="foot wrap">
+  <span>&copy; <span id="yr">2026</span> Husayn</span>
+  <span>Built by hand. No frameworks, no trackers.</span>
+</footer>
 
-<script>
-/* ---------- mock screen builders ---------- */
-var L=function(c){return '<div class="ln '+(c||'')+'"></div>'};
-var win=function(t,inner){return '<div class="scr"><div class="win"><div class="bar"><i></i><i></i><i></i><em>'+t+'</em></div><div class="mb">'+inner+'</div></div></div>'};
-var side='<div class="side"><i></i><i></i><i></i><i></i></div>';
-var bars=function(n){var s='<div class="bars">';for(var i=0;i<n;i++){s+='<i style="height:'+(30+Math.random()*70)+'%;animation-delay:'+(i*.18)+'s"></i>'}return s+'</div>'};
-var kpis=function(a){return '<div style="display:flex;gap:6px">'+a.map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('')+'</div>'};
+<!-- PROJECT DIALOG -->
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-in">
+    <button class="dlg-close" type="button" id="dlg-close" aria-label="Close project details">Close <kbd>Esc</kbd></button>
+    <div class="dlg-media">
+      <img id="dlg-main" alt="">
+      <div class="thumbs" id="dlg-thumbs"></div>
+    </div>
+    <div class="dlg-info">
+      <p class="eyebrow" id="dlg-cat"></p>
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-desc"></p>
+      <ul class="facts" id="dlg-pts"></ul>
+      <ul class="tags" id="dlg-stack"></ul>
+      <p class="note" id="dlg-note"></p>
+      <p id="dlg-link-wrap"></p>
+    </div>
+  </div>
+</dialog>
 
-var SCR={
- phantom:function(){return win('phantom / leads',side+'<div class="col">'+kpis([['248','LEADS'],['62','WARM'],['31','DRAFTS']])+'<div class="pill hot">LinkedIn  Need a VA for outbound...</div><div class="pill">X  Hiring support agents</div><div class="pill hot">Upwork  Cold caller wanted</div><div class="pill">Indeed  BPO team lead</div></div>')+'<div class="scan"></div>'},
- warehouse:function(){return win('warehouse / noc',side+'<div class="col">'+kpis([['1,240','BILLS'],['310','IMPORTERS']])+'<div class="pill hot">NOC 4471   Balance 1,820</div><div class="pill">Supply IN   +400 pcs</div><div class="pill">Supply OUT  -150 pcs</div><div class="pill">Clearing agent  Karachi</div></div>')},
- wraith:function(){return win('wraith / pipeline','<div class="col"><div class="pill hot">Pitched</div>'+L('m')+L('s')+'</div><div class="col"><div class="pill">Sample sent</div>'+L('m')+L('s')+L('m')+'</div><div class="col"><div class="pill">Delivered</div>'+L('s')+'</div><div class="col"><div class="pill hot">Follow up</div>'+L('m')+'</div>')},
- specter:function(){return win('specter / chat',side+'<div class="col" style="justify-content:flex-end"><div class="msg u">Summarise this file</div><div class="msg b">Running locally on Ollama. Here is the summary...</div><div class="msg b typing"><i></i><i></i><i></i></div></div>')},
- mimo:function(){return win('mimo / studio','<div class="vid"><div class="cap">your script here</div></div><div class="col"><div class="pill hot">Scene 1  image generated</div><div class="pill">Scene 2  Ken Burns</div><div class="pill">Scene 3  captions</div><div style="margin-top:auto">'+'<div class="tl"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>')},
- vault:function(){return win('doc vault','<div class="col"><div class="pill hot">PIN 4 digits  unlocked</div><div class="pill">Party: Electricity board</div><div class="pill">Ref 88213  photo, note</div><div class="pill">Party: Landlord</div><div class="pill">Search...</div></div>')+'<div class="scan"></div>'},
- padel:function(){return '<div class="scr"><div class="phone"><div class="notch"></div><div class="court"></div><div class="slot">18:00 court 1</div><div class="slot on">19:00 court 2</div><div class="slot">20:00 court 2</div><div class="slot">21:00 court 1</div></div></div>'},
- nova:function(){return win('nova / pipeline',side+'<div class="col">'+kpis([['86','LEADS'],['14','MEETINGS']])+'<div style="flex:1;min-height:40px">'+bars(9)+'</div><div class="pill hot">Live transcript  bot joined</div></div>')},
- jericho:function(){return '<div class="scr"><div class="ring" style="width:130px;height:130px"></div><div class="ring" style="width:170px;height:170px;opacity:.25"></div><div class="orb"></div><div class="pill" style="position:absolute;left:12px;bottom:12px">Hey Jericho</div><div class="pill hot" style="position:absolute;right:12px;top:12px">RAM 41%  secure</div></div>'},
- gods:function(){return '<div class="scr"><div class="globe"></div><div class="dot2" style="left:48%;top:42%"></div><div class="dot2" style="left:57%;top:55%;animation-delay:.6s"></div><div class="dot2" style="left:42%;top:60%;animation-delay:1.1s"></div><div class="pill hot" style="position:absolute;left:12px;top:12px">Aircraft  Live</div><div class="pill" style="position:absolute;right:12px;bottom:12px">Night vision</div></div>'},
- trading:function(){var s='';for(var i=0;i<16;i++){var up=Math.random()>.45,h=14+Math.random()*50,b=8+Math.random()*30;s+='<div class="candle"><i style="margin-top:'+(Math.random()*12)+'px"></i><b style="height:'+b+'px;background:'+(up?'#58d68d':'#ff7a6b')+'"></b><i></i></div>'}return win('backtest / walk forward','<div class="col">'+kpis([['+8.2%','OUT OF SAMPLE'],['-4.1%','MAX DD']])+'<div style="display:flex;flex:1;align-items:center">'+s+'</div></div>')},
- sentinel:function(){return win('sentinel / dashboard',side+'<div class="col">'+kpis([['$84k','SALES 30D'],['312','SKUS'],['7','ROLES']])+'<div style="flex:1;min-height:40px">'+bars(14)+'</div></div>')}
-};
-
-/* ---------- project data ---------- */
-var P=[
- {id:'phantom',img:'assets/phantom-dashboard.jpg',imgs:['phantom-dashboard','phantom-prospects','phantom-scout','phantom-forge','phantom-pipeline'],n:'Phantom',cat:'Lead generation and outreach engine',t:['client','biz','ai'],st:['client','client build'],c:'#ff5a5a',
-  d:'A prospecting engine built for a business process outsourcing agency. It finds companies that are actively looking for outsourced support, organises them into a pipeline by service line, and drafts a personalised first message for each one, so the sales team starts every day with qualified targets and ready to send outreach.',
-  stack:['Next.js','Node.js','REST API routes','LLM APIs'],
-  pts:['Scans LinkedIn, X, Threads, Indeed, Upwork and direct company research for buying signals','Pipeline grouped by service line: support, virtual assistants, billing, IT, data entry, back office','Message Forge writes tailored outreach per prospect with one click copy','Live activity feed and stage tracking from new lead to closed won']},
- {id:'warehouse',img:'assets/warehouse-dashboard.jpg',imgs:['warehouse-dashboard','warehouse-noc','warehouse-supply-in','warehouse-supply-out','warehouse-billing','warehouse-bill-of-entry','warehouse-report','warehouse-importers'],n:'Warehouse & Import System',cat:'Inventory and billing ERP, client name withheld',t:['client','biz'],st:['client','client build'],c:'#e8a33d',
-  d:'Built to cut manual data entry. This warehouse, import and billing system for a real tyre trading business in Karachi replaced a legacy Windows program and its paper registers. Type an SB number once and every field fills itself, balances and gate passes calculate on their own, and an AI reader turns photos of handwritten stock registers into structured records.',
-  stack:['React','Node.js','SQLite','Claude vision API','Data migration'],
-  pts:['Search an SB number and the importer, agent, goods and quantities all auto fill, so nothing is typed twice','AI register reader: upload a photo of a handwritten stock register page and it extracts the article, min and max stock, rates, date and balance for a quick human check before saving','Item and NOC balances recalculate on every delivery, and gate pass numbers are issued automatically','Bill amounts, next bill numbers and bill of entry numbers generate themselves; one click opens a prefilled email to the importer','Migrated over a hundred thousand historical bills from the old program and verified every balance against it','NOC, Supply IN and OUT, billing, bills of entry, year end reports, and backup and restore','Runs on one office computer and serves the whole network'],
-  note:'Screens show invented sample data and a neutral name to protect the client. A live walkthrough is available on request.'},
- {id:'sentinel',img:'assets/sentinel.jpg',imgs:['sentinel','sentinel-orders','sentinel-products','sentinel-ledger','sentinel-receivables','sentinel-hr','sentinel-journal','sentinel-reports'],n:'Sentinel ERP',cat:'Pharma distribution ERP',link:'https://sentinel-erp-demo.onrender.com/',linkLabel:'Open the live demo',linkNote:'Demo logins are shown on the sign in screen. The free host may take about a minute to wake up on the first visit.',t:['client','biz'],st:['client','client build'],c:'#9b8cff',
-  d:'An end to end enterprise system for a pharmaceutical distributor that automates the work finance, stock and HR teams normally do by hand. Orders turn into invoices, goods receipts top up stock, payroll posts balanced ledger entries and withholds tax on its own, and an AI assistant answers questions about the business from live data.',
-  stack:['React','Node.js','SQLite','Tailwind'],
-  pts:['Vigil, the built in AI assistant: ask about cash position, expiring batches or aged receivables in plain English. It is admin only and read only, and it answers through the same permission checked API the screens use, so a quoted figure always matches the report','Every AI question and tool call is logged to the audit trail, with a daily token cap per user','Low stock triggers purchase orders automatically; sealed packs open automatically when a loose unit is sold','Quotation to order to invoice to payment flows without retyping, and goods receipts top up stock the moment they are booked','Payroll calculates income tax withholding automatically, recovers loans, and posts a balanced department split ledger entry','Batches with expiry dates and QC status, and nothing sells from an unapproved batch','Trial balance, income statement and balance sheet computed live from journal entries that can be reversed but never edited','Scoped roles for sales, warehouse, procurement, HR, accounts, branch manager and admin; eight modules and over fifty live reports']
- },
- {id:'mimo',img:'assets/mimo.jpg',imgs:['mimo','mimo-pipeline','mimo-ideas','mimo-script'],n:'Mimo',cat:'Faceless video automation studio',t:['client','ai','tools'],st:['client','client build'],c:'#ff7a6b',
-  d:'A studio that takes a content niche and produces a finished short form video: it generates viral ideas and scripts, builds scene images, adds voiceover and captions, and renders the final MP4.',
-  stack:['Node.js','FFmpeg','LLM APIs','Image generation','Voice synthesis'],
-  pts:['Five step pipeline from idea to script, images, voiceover and compiled video','Niche presets set style, tone and scene structure automatically','Ken Burns motion, crossfades and caption burn in handled by FFmpeg','Connects several AI services behind one simple interface']},
- {id:'nova',img:'assets/nova-dashboard.jpg',imgs:['nova-dashboard','nova-leads','nova-pipeline','nova-meetings','nova-transcript','nova-sequences'],n:'Nova CRM',cat:'Internal CRM and operations hub',t:['biz','ai'],st:['wip','internal tool'],c:'#6f7bff',
-  d:'A CRM and operations hub for a small agency team: leads, a drag and drop pipeline, tasks, scheduled email sequences, and meetings with a live transcript. A visible notetaker bot joins calls so a teammate who is not there can follow along in real time.',
-  stack:['Next.js','TypeScript','Prisma','NextAuth','Tailwind'],
-  pts:['Pipeline with stalled deal alerts and automatic follow up dates','Email sequences with delays and placeholders, sent on a schedule','Live meeting transcripts through two interchangeable bot providers','Credential login, one account per teammate, owners and members']},
- {id:'padel',img:'assets/padel-owner.jpg',imgs:['padel-owner','padel-player','padel-billing','padel-schedule','padel-scoring','padel-inventory','padel-reports','padel-coach','padel-matches','padel-ai'],n:'Padel Booking App',cat:'Mobile app for players and court owners',t:['app'],st:['wip','in progress'],c:'#4fb8d6',
-  d:'A two sided mobile app for a padel club. Players book courts, join coaching and track match results. Owners run the whole business from one place: bookings, billing, scheduling, scoring, inventory and reports, with an AI assistant that finds open courts and coaches.',
-  stack:['Expo','React Native','TypeScript','Supabase'],
-  pts:['Player side: live court grid, public and private booking, coaching, matches and an AI assistant','Owner side: tonight’s bookings, dead slot alerts, cash and online billing, no show tracking','Match scoring, point tables and Americano tournaments built in','Inventory with low stock warnings and revenue by source','Custom glass design system; runs on iOS, Android and web from one codebase']},
- {id:'jericho',img:'assets/jericho.jpg',n:'Jericho',cat:'Personal desktop assistant',t:['ai','tools','app'],st:['personal','personal build, phase one'],c:'#3fb0ff',
-  d:'A personal, always on assistant for Windows, now in phase one. It watches memory and system health, runs security scans, tracks work alerts, opens applications and talks with me by voice using the wake word "Hey Jericho", with offline speech recognition so the wake word works without the internet.',
-  stack:['Electron','Node.js','Offline speech recognition','LLM APIs'],
-  pts:['Orb, widget and full screen command centre modes','Offline wake word and speech engine','Opens apps and answers by voice or text','Security hardened, with its own written threat notes']},
- {id:'specter',img:'assets/specter.jpg',n:'Specter',cat:'AI software builder',t:['ai','tools'],st:['live','active tool'],c:'#9b8cff',
-  d:'An AI software builder that turns a plain request into working code. Choose an engine, from the best cloud models to a fully offline local model through Ollama, and watch the build stream live with downloadable files, history and usage tracking.',
-  stack:['Next.js','Zustand','Ollama','LLM APIs'],
-  pts:['Five engines, including a free offline one','Live build output with downloadable files','Image and file input','History and usage tracking built in']},
- {id:'gods',img:'assets/gods.jpg',imgs:['gods','gods-karachi'],n:"Pakistan God's Eye",cat:'Live 3D intelligence globe',t:['ai','app'],st:['wip','in progress'],c:'#ff7a6b',
-  d:'A full screen 3D globe of Pakistan with live data layers stacked on one map: earthquakes, satellites and weather, with aircraft available as a layer. It zooms from the whole country down to street level, and an AI agent that answers questions about the current view is next on the build plan.',
-  stack:['TypeScript','Vite','CesiumJS','Live public data APIs'],
-  pts:['Live earthquake, satellite and weather layers, each showing its source and age','Nearest to you panel that updates as the camera moves','Region is configuration, so the same code can go global','Keys stay on the server, and the app works with no keys at all']},
- {id:'trading',n:'Trading Bot',cat:'Backtest first crypto bot',t:['tools'],st:['wip','stage 1'],c:'#58d68d',
-  d:'A spot BTC and ETH bot built in disciplined stages. Honest backtesting comes first, with fees, slippage and walk forward validation, then paper trading, and nothing runs live until it has earned it.',
-  stack:['Python','ccxt','pytest'],
-  pts:['Signals act on the next bar, never the one that produced them','Every simulated fill pays fees and slippage','Results judged only on out of sample windows','Paper mode by default, no leverage and no shorting']},
- {id:'vault',n:'Doc Vault',cat:'Private installable web app',t:['app','tools'],st:['live','live and public'],c:'#e8a33d',
-  d:'A private document tracker that installs to a phone home screen like a native app. It stores photos, notes and reference numbers grouped by party, with search, a PIN lock and backup, and keeps everything on the device.',
-  stack:['PWA','Service worker','JavaScript'],
-  pts:['Works offline, nothing is stored on a server','PIN lock, search, and JSON backup and restore','Installs from the browser on Android and iPhone'],
-  link:'https://github.com/0xhimo75/keepnote-d82d36'}
-];
-var NOTE_PRIV='Source code is private. Walkthrough or live demo on request.';
-
-/* ---------- render ---------- */
-function pickImg(t){document.getElementById('mainimg').src=t.src;[].forEach.call(t.parentNode.children,function(c){c.classList.remove('on')});t.classList.add('on')}
-function shotHTML(p,modal){if(p.img&&modal&&p.imgs){return '<img class="main" id="mainimg" src="'+p.img+'" alt="'+p.n+'"><div class="gal">'+p.imgs.map(function(n,k){return '<img class="'+(k?'':'on')+'" src="assets/'+n+'.jpg" onclick="pickImg(this)">'}).join('')+'</div>'}
-  return p.img?'<img src="'+p.img+'" alt="'+p.n+' screenshot" loading="lazy"><span class="tag-real">real screenshot'+(p.imgs&&p.imgs.length>1?' +'+(p.imgs.length-1)+' more':'')+'</span>':SCR[p.id]()+'<span class="tag-real tag-mock">preview</span>'}
-var grid=document.getElementById('grid');
-P.forEach(function(p,i){
-  var a=document.createElement('article');
-  a.className='card reveal';a.style.setProperty('--c',p.c);a.dataset.tags=p.t.join(' ');
-  a.innerHTML='<div class="shot" style="--c:'+p.c+'">'+shotHTML(p)+'</div><div class="body"><div class="row"><span class="badge '+p.st[0]+'"><i></i>'+p.st[1]+'</span><span class="more">view &#8594;</span></div><h3>'+p.n.replace('&','&amp;')+'</h3><div class="cat">'+p.cat+'</div><p>'+p.d+'</p><div class="stack">'+p.stack.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div></div>';
-  a.onclick=function(){openM(i)};
-  a.style.transitionDelay=(i%3)*70+'ms';
-  grid.appendChild(a);
-});
-
-var F=[['all','All'],['client','Client work'],['biz','Business systems'],['ai','AI'],['app','Apps'],['tools','Tools']];
-var chips=document.getElementById('chips');
-F.forEach(function(f,i){
-  var b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=f[1];
-  b.onclick=function(){
-    [].forEach.call(chips.children,function(c){c.classList.remove('on')});b.classList.add('on');
-    [].forEach.call(grid.children,function(c){c.classList.toggle('hide',f[0]!=='all'&&c.dataset.tags.split(' ').indexOf(f[0])<0)});
-  };
-  chips.appendChild(b);
-});
-
-/* modal */
-var modal=document.getElementById('modal'),mbox=document.getElementById('mbox');
-function openM(i){
-  var p=P[i];
-  mbox.style.setProperty('--c',p.c);
-  mbox.innerHTML='<div class="shot" style="--c:'+p.c+'">'+shotHTML(p,1)+'</div><div class="info"><button class="close" onclick="closeM()">close esc</button><span class="badge '+p.st[0]+'" style="align-self:flex-start"><i></i>'+p.st[1]+'</span><h3>'+p.n.replace('&','&amp;')+'</h3><div class="cat" style="color:'+p.c+';font-size:13px">'+p.cat+'</div><p style="color:var(--dim);font-size:14px">'+p.d+'</p><ul>'+p.pts.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="stack">'+p.stack.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>'+(p.link?'<a class="btn p" style="text-align:center" target="_blank" rel="noopener" href="'+p.link+'">'+(p.linkLabel||'View on GitHub')+'</a>'+(p.linkNote?'<div class="note">'+p.linkNote+'</div>':''):'<div class="note">'+(p.note||NOTE_PRIV)+'</div>')+'</div>';
-  modal.classList.add('open');document.body.style.overflow='hidden';
-}
-function closeM(){modal.classList.remove('open');document.body.style.overflow=''}
-modal.onclick=function(e){if(e.target===modal)closeM()};
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-
-/* skills + ticker */
-var SK=['JavaScript','TypeScript','Python','Node.js','React','Next.js','React Native','Expo','Electron','PHP','SQL','SQLite','Prisma','Supabase','Docker','FFmpeg','Ollama','Tailwind','Vite','Git'];
-document.getElementById('skills').innerHTML=SK.map(function(s){return '<span>'+s+'</span>'}).join('');
-var tk=SK.map(function(s){return '<span><b>'+s.toUpperCase()+'</b></span>'}).join('');
-document.getElementById('tt').innerHTML=tk+tk;
-
-/* typing */
-var lines=['lead engines that fill pipelines','ERPs that replace old software','AI tools that run on your own machine','apps people install and use daily'],li=0,ci=0,del=false,tEl=document.getElementById('type');
-(function tick(){
-  var s=lines[li];ci+=del?-1:1;tEl.textContent='> '+s.slice(0,ci);
-  var d=del?22:48;
-  if(!del&&ci===s.length){del=true;d=1500}else if(del&&ci===0){del=false;li=(li+1)%lines.length;d=350}
-  setTimeout(tick,d);
-})();
-
-/* counters */
-document.querySelectorAll('[data-n]').forEach(function(el){
-  var n=+el.dataset.n,v=0,iv=setInterval(function(){v++;el.textContent=v;if(v>=n)clearInterval(iv)},70);
-});
-
-/* reveal */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-
-/* cursor spotlight */
-var spot=document.getElementById('spot');
-addEventListener('pointermove',function(e){spot.style.left=e.clientX+'px';spot.style.top=e.clientY+'px'});
-
-/* particle network backdrop */
-(function(){
-  var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,pts=[];
-  function size(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];var n=Math.min(70,Math.floor(W*H/22000));for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25})}
-  size();addEventListener('resize',size);
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  (function f(){
-    x.clearRect(0,0,W,H);
-    pts.forEach(function(p,i){
-      p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-      x.fillStyle='rgba(232,163,61,.5)';x.fillRect(p.x,p.y,1.6,1.6);
-      for(var j=i+1;j<pts.length;j++){var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
-        if(d<130){x.strokeStyle='rgba(111,214,208,'+(.10*(1-d/130))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
-    });
-    requestAnimationFrame(f);
-  })();
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
